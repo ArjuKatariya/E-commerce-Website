@@ -1,0 +1,38 @@
+<!-- Placeholder for view-orders.ejs -->
+ <!DOCTYPE html>
+<html lang="en">
+<%- include('../layouts/head', { title: 'Dashboard' }) %>
+<head>
+  <link rel="stylesheet" href="/css/admin_style.css">
+</head>
+<body>
+  
+
+  <div class="container">
+    <h2 class="heading">Orders List</h2>
+
+    <ul class="order-list">
+      <% orders.forEach(order => { %>
+        <li class="order-card">
+          <div class="order-id">Order ID: <%= order._id %></div>
+          <div class="order-status">Status: <%= order.status %></div>
+          <div class="order-items">
+            <strong>Items:</strong>
+            <ul>
+              <% order.items.forEach(item => { %>
+                <li><%= item.product.name %> x <%= item.quantity %></li>
+              <% }) %>
+            </ul>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+
+    <div class="back-link">
+      <a href="/admin/dashboard">← Back to Dashboard</a>
+    </div>
+  </div>
+
+
+</body>
+</html>

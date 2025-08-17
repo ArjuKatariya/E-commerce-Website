@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../layouts/head', { title: 'My Orders' }) %>
+<body>
+  <%- include('../layouts/header') %>
+
+  <main class="orders-container">
+    <h2>My Orders</h2>
+
+    <% if (orders.length === 0) { %>
+  <p>You have no orders yet.</p>
+<% } else { %>
+  <% orders.forEach(order => { %>
+    <div class="single-order">
+      <h3>Order placed on <%= order.createdAt.toDateString() %></h3>
+      <ul>
+        <% order.items.forEach(item => { %>
+          <li>
+            <img src="<%= item.product.imageUrl %>" alt="<%= item.product.name %>" style="width: 100px;" />
+            <p><%= item.product.name %></p>
+            <p>Price: ₹<%= item.product.price %></p>
+            <p>Quantity: <%= item.quantity %></p>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+  <% }) %>
+<% } %>
+
+  </main>
+
+  <%- include('../layouts/footer') %>
+</body>
+</html>
+

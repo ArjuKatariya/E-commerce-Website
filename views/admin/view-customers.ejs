@@ -1,0 +1,24 @@
+<!-- Placeholder for view-customers.ejs -->
+ <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Customers List - Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="/css/admin_style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="outer_div">
+    <div class="container">
+      <h2>Customers List</h2>
+      <ul>
+        <% customers.forEach(customer => { %>
+          <li><%= customer.username %> - <%= customer.email %></li>
+        <% }) %>
+      </ul>
+      <a href="/admin/dashboard">Back to Dashboard</a>
+    </div>
+    </div>
+  </body>
+</html>
+

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../layouts/head', { title: 'Dashboard' }) %>
+<body>
+  <%- include('../layouts/header') %>
+
+  <main class="products-container">
+    <h2 style="text-align: center; font-size: 40px;">Our Products</h2>
+
+    <div class="products">
+      <% products.forEach(product => { %>
+        <div class="product-card">
+          <img src="<%= product.imageUrl %>" alt="<%= product.name %>">
+          <h3><%= product.name %></h3>
+          <p>₹<%= product.price %></p>
+
+
+          <!-- Correct View Product link -->
+        <a href="/user/product/<%= product._id %>" class="view-product">View Product</a>
+
+
+        </div>
+      <% }) %>
+    </div>
+  </main>
+
+  <%- include('../layouts/footer') %>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!-- Placeholder for cart.ejs -->
+ <!DOCTYPE html>
+<html lang="en">
+<%- include('../layouts/head', { title: 'Your Cart' }) %>
+<body>
+    <%- include('../layouts/header') %>
+
+    <main class="cart-container">
+        <h2>Your Shopping Cart</h2>
+
+        <% if (cart.length === 0) { %>
+            <p>Your cart is empty.</p>
+        <% } else { %>
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% let total = 0; %>
+<% cart.forEach(item => { 
+    let itemTotal = item.quantity * item.product.price; 
+    total += itemTotal;
+%>
+    <tr>
+        <td><%= item.product.name %></td>
+        <td><%= item.quantity %></td>
+        <td>₹<%= item.product.price %></td>
+        <td>₹<%= itemTotal %></td>
+        <td>
+            <form action="/user/cart/remove/<%= item.product._id %>" method="POST">
+                <button type="submit">Remove</button>
+            </form>
+        </td>
+    </tr>
+<% }) %>
+
+                </tbody>
+            </table>
+
+            <h3>Grand Total: ₹<%= total %></h3>
+
+            <a href="/user/payment"><button>Proceed to Payment</button></a>
+        <% } %>
+    </main>
+
+    <%- include('../layouts/footer') %>
+</body>
+</html>

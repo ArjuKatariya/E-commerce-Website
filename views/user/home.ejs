@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../layouts/head', { title: 'Welcome to ShopEasy' }) %>
+<body>
+  <%- include('../layouts/header') %>
+
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1>Welcome to <span class="highlight">ShopEasy</span></h1>
+      <p>Your one-stop shop for all your favorite products at amazing prices.</p>
+      <a href="/user/dashboard" class="btn-primary">Start Shopping</a>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <div class="feature-card">
+      <h3>Wide Range of Products</h3>
+      <p>Explore thousands of products from electronics to fashion and more.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Fast Delivery</h3>
+      <p>Get your orders delivered to your doorstep quickly and safely.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Easy Returns</h3>
+      <p>Not satisfied? Return products with no hassle.</p>
+    </div>
+  </section>
+
+  <%- include('../layouts/footer') %>
+</body>
+</html>

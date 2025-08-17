@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../layouts/head', { title: 'Your Cart' }) %>
+<body>
+    <%- include('../layouts/header', { title: 'Payment - ShopEasy' }) %>
+<div class="container mt-5">
+    <h2>Cash on Delivery</h2>
+    <div class="container mt-5">
+    <h2>Place Your Order - Cash on Delivery</h2>
+
+    <% if (!cart || cart.length === 0) { %>
+        <p>Your cart is empty. <a href="/user/dashboard">Go back to shop</a></p>
+    <% } else { %>
+
+        <form action="/user/place-order" method="POST">
+            <!-- Hidden inputs: cart items and totalAmount -->
+            <% cart.forEach((item, index) => { %>
+                <input type="hidden" name="products[<%= index %>][id]" value="<%= item.product._id %>">
+                <input type="hidden" name="products[<%= index %>][name]" value="<%= item.product.name %>">
+                <input type="hidden" name="products[<%= index %>][price]" value="<%= item.product.price %>">
+                <input type="hidden" name="products[<%= index %>][quantity]" value="<%= item.quantity %>">
+            <% }) %>
+
+            <input type="hidden" name="totalAmount" value="<%= cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0) %>">
+            <input type="hidden" name="paymentMethod" value="Cash on Delivery">
+
+            <!-- Address input -->
+            <div class="mb-3">
+                <label for="address" class="form-label">Delivery Address</label>
+                <textarea class="form-control" name="address" id="address" rows="3" required placeholder="Enter your delivery address"></textarea>
+            </div>
+
+            <!-- Optional: show cart summary -->
+            <div class="mb-3">
+                <h4>Order Summary</h4>
+                <ul>
+                    <% cart.forEach(item => { %>
+                        <li><%= item.product.name %> × <%= item.quantity %> = ₹<%= item.product.price * item.quantity %></li>
+                    <% }) %>
+                </ul>
+                <p><strong>Total: ₹<%= cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0) %></strong></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Place Order (COD)</button>
+        </form>
+    <% } %>
+</div>
+
+<%- include('../layouts/footer') %>
+
+</body>
+</html>

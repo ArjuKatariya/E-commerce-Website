@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../layouts/head', { title: product ? product.name : 'Product Detail' }) %>
+<body>
+  <%- include('../layouts/header') %>
+
+  <main class="container py-5">
+    <% if (product) { %>
+      <div class="row">
+        <div class="col-md-6 text-center">
+          <img src="<%= product.imageUrl %>" alt="<%= product.name %>" class="img-fluid rounded shadow-sm">
+        </div>
+        <div class="col-md-6">
+          <h2><%= product.name %></h2>
+          <p class="text-muted"><%= product.description %></p>
+          <h4 class="text-success">₹<%= product.price %></h4>
+
+          <form action="/user/cart/add/<%= product._id %>" method="POST" class="mt-4">
+            <div class="input-group" style="max-width: 200px;">
+              <input type="number" name="quantity" value="1" min="1" class="form-control" />
+              <button type="submit">Add to Cart</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    <% } else { %>
+      <div class="alert alert-danger text-center">
+        Product not found.
+      </div>
+    <% } %>
+  </main>
+
+  <%- include('../layouts/footer') %>
+</body>
+</html>

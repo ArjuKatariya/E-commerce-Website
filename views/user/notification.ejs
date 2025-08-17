@@ -1,0 +1,16 @@
+<!-- Placeholder for notification.ejs -->
+ <!DOCTYPE html>
+<html lang="en">
+<%- include('../layouts/head', { title: 'Order Confirmation' }) %>
+<body>
+  <%- include('../layouts/header') %>
+
+  <main class="notification-container text-center mt-5">
+    <h2>🎉 Order Placed Successfully!</h2>
+    <p>Thank you for shopping with us. You will receive your order soon.</p>
+    <a href="/user/dashboard" class="btn btn-success mt-3">Continue Shopping</a>
+  </main>
+
+  <%- include('../layouts/footer') %>
+</body>
+</html>

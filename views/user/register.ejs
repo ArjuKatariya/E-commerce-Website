@@ -1,0 +1,27 @@
+<!-- Placeholder for register.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../layouts/head', { title: 'Register' }) %>
+<body>
+    <%- include('../layouts/header') %>
+
+    <div class="form-container">
+        <h2>Create Account</h2>
+       
+<% if (message) { %>
+  <div class="alert alert-info"><%= message %></div>
+<% } %>
+
+        <form action="/user/register" method="POST">
+            <input type="text" name="name" placeholder="Full Name" required />
+            <input type="email" name="email" placeholder="Email" required />
+            <input type="password" name="password" placeholder="Password" required />
+            <button type="submit">Register</button>
+        </form>
+        <p>Already have an account? <a href="/user/login">Login here</a></p>
+    </div>
+
+    <%- include('../layouts/footer') %>
+</body>
+</html>
+
